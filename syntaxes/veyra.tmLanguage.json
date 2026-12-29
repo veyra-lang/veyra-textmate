@@ -1,0 +1,108 @@
+{
+  "name": "Veyra",
+  "scopeName": "source.veyra",
+  "fileTypes": ["vey"],
+  "patterns": [
+    { "include": "#block-comment" },
+    { "name": "comment.line.double-slash.veyra", "match": "//.*$" },
+    { "name": "comment.line.number-sign.veyra", "match": "#.*$" },
+    { "include": "#string" },
+    { "include": "#numbers" },
+    { "include": "#declarations" },
+    {
+      "name": "keyword.control.veyra",
+      "match": "\\b(?:assert|break|continue|each|else|for|guard|if|in|match|repeat|return|unless|while)\\b"
+    },
+    { "name": "constant.language.boolean.veyra", "match": "\\b(?:false|true)\\b" },
+    { "name": "storage.type.primitive.veyra", "match": "\\b(?:bool|byte|double|f32|f64|i32|int|real|void)\\b" },
+    {
+      "name": "support.function.builtin.veyra",
+      "match": "\\b(?:abs|acos|asin|atan2?|ceil|clamp|clz|cos|ctz|exp|floatBits|floor|fract|fromBits|log(?:2|10)?|max|min|mix|popcnt|pow|round|sat|sin|smooth|sqr|sqrt|tanh?|trunc)(?=\\s*\\()"
+    },
+    {
+      "name": "variable.function.veyra",
+      "match": "(?<![\\p{L}\\p{M}\\p{Nd}_])[\\p{L}_][\\p{L}\\p{M}\\p{Nd}_]*(?=\\s*\\()"
+    },
+    {
+      "name": "variable.other.member.veyra",
+      "match": "(?<=\\.)(?<!\\.\\.)[\\p{L}_][\\p{L}\\p{M}\\p{Nd}_]*"
+    },
+    { "name": "variable.other.veyra", "match": "[\\p{L}_][\\p{L}\\p{M}\\p{Nd}_]*" },
+    { "name": "keyword.operator.range.veyra", "match": "\\.\\.=?" },
+    { "name": "keyword.operator.arrow.veyra", "match": "->|=>" },
+    { "name": "keyword.operator.pipeline.veyra", "match": "\\|>" },
+    {
+      "name": "keyword.operator.veyra",
+      "match": ">>>?=?|<<=?|&&|\\|\\||[=!<>+*/%&|^-]=?|[~?]"
+    },
+    { "name": "punctuation.separator.veyra", "match": "[,.;:]" },
+    { "name": "punctuation.section.veyra", "match": "[(){}\\[\\]]" }
+  ],
+  "repository": {
+    "block-comment": {
+      "name": "comment.block.veyra",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "patterns": [{ "include": "#block-comment" }]
+    },
+    "string": {
+      "name": "string.quoted.double.veyra",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        { "name": "constant.character.escape.veyra", "match": "\\\\(?:[\"\\\\/bfnrt]|u[0-9a-fA-F]{4})" },
+        { "name": "invalid.illegal.escape.veyra", "match": "\\\\." }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.hex.veyra", "match": "\\b0[xX][0-9a-fA-F](?:_?[0-9a-fA-F])*\\b" },
+        { "name": "constant.numeric.binary.veyra", "match": "\\b0[bB][01](?:_?[01])*\\b" },
+        { "name": "constant.numeric.big.veyra", "match": "\\b[0-9](?:_?[0-9])*n\\b" },
+        {
+          "name": "constant.numeric.decimal.veyra",
+          "match": "(?:\\b[0-9](?:_?[0-9])*(?:\\.[0-9](?:_?[0-9])*)?|\\.[0-9](?:_?[0-9])*)(?:[eE][+-]?[0-9](?:_?[0-9])*)?(f32|f64|ms|s|deg)?\\b",
+          "captures": { "1": { "name": "storage.type.numeric-suffix.veyra" } }
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(fn|flow)\\s+([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_]*)",
+          "captures": {
+            "1": { "name": "storage.type.function.veyra" },
+            "2": { "name": "entity.name.function.veyra" }
+          }
+        },
+        {
+          "match": "\\b(module|import)\\s+([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_]*)",
+          "captures": {
+            "1": { "name": "keyword.control.module.veyra" },
+            "2": { "name": "entity.name.namespace.veyra" }
+          }
+        },
+        {
+          "match": "\\b(struct)\\s+([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_]*)",
+          "captures": {
+            "1": { "name": "storage.type.struct.veyra" },
+            "2": { "name": "entity.name.type.veyra" }
+          }
+        },
+        {
+          "match": "\\b(const)\\s+([\\p{L}_][\\p{L}\\p{M}\\p{Nd}_]*)",
+          "captures": {
+            "1": { "name": "storage.modifier.veyra" },
+            "2": { "name": "variable.other.constant.veyra" }
+          }
+        },
+        { "name": "storage.modifier.veyra", "match": "\\b(?:as|kernel|mut|pub)\\b" },
+        {
+          "name": "storage.type.veyra",
+          "match": "\\b(?:big|buffer|curve|field|let|list|mask|net|packet|ring|rng|state|tensor|text|var|volume|world)\\b"
+        },
+        { "name": "keyword.other.veyra", "match": "\\b(?:test|view)\\b(?=\\s*\")" }
+      ]
+    }
+  }
+}
